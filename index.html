@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ארי פרץ | פופים וסקושים</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f6f1e7;color:#14243e;text-align:center}
+header{position:sticky;top:0;background:#fff8ec;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.logo{font-weight:900;letter-spacing:2px}.logo span{color:#c49a4a}
+.cart{background:#14243e;color:#fff;border:0;border-radius:30px;padding:10px 16px}
+.hero{padding:50px 20px}.small{letter-spacing:4px;color:#c49a4a;font-size:13px}
+h1{font-size:44px;margin:10px 0}p{color:#666;line-height:1.6}
+.btn{background:#14243e;color:#fff;border:0;border-radius:8px;padding:14px 28px;font-size:16px}
+.grid{max-width:900px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;text-align:right;box-shadow:0 4px 20px #0001}
+.pic{background:#efe7d8;height:180px;display:flex;align-items:center;justify-content:center;font-size:90px}
+.info{padding:18px}.price{font-size:22px;font-weight:900}
+.tag{background:#dff3df;color:#2e7d32;padding:5px 10px;border-radius:20px;font-size:13px}
+.add{float:left;background:#14243e;color:#fff;border:0;border-radius:8px;padding:10px 14px}
+footer{background:#14243e;color:#fff;padding:40px 20px;margin-top:40px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20}
+.box{background:#fff;max-width:430px;margin:40px auto;padding:24px;border-radius:18px;text-align:right;max-height:90vh;overflow:auto}
+input,textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccc;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARI <span>PERETZ</span></div>
+<button class="cart" onclick="openCart()">סל הקניות (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+<div class="small">POP IT & SQUISHY</div>
+<h1>ארי פרץ<br>פופים וסקושים.</h1>
+<p>עולם שלם של פופים וסקושים כיפיים במחירים שווים.<br>בחרו את האהובים עליכם והוסיפו להזמנה.</p>
+<a href="#shop"><button class="btn">לצפייה במוצרים</button></a>
+<div style="font-size:120px">🫧</div>
+</section>
+
+<div class="small">OUR COLLECTION</div>
+<h2>הקולקציה שלנו</h2>
+<p>בחרו את הפופים והסקושים שאתם אוהבים והוסיפו להזמנה.</p>
+
+<section class="grid" id="shop"></section>
+
+<footer><h2>כיף. צבע. רוגע.</h2><p style="color:#ddd">ארי פרץ - פופים וסקושים בעבודת בחירה אישית</p></footer>
+
+<div class="modal" id="modal"><div class="box">
+<button onclick="modal.style.display='none'">✕</button>
+<h2>פרטי ההזמנה</h2>
+<div id="items"></div><h3 id="total"></h3>
+<label>שם המזמין</label><input id="name" placeholder="איך קוראים לך?">
+<label>מספר טלפון לחזרה</label><input id="phone" placeholder="מספר הטלפון שלך">
+<label>הודעה אישית (לא חובה)</label><textarea id="msg" placeholder="אפשר להוסיף כאן הערה להזמנה..."></textarea>
+<button class="btn" style="width:100%" onclick="sendSMS()">פתיחת SMS לארי</button>
+</div></div>
+
+<script>
+// כאן משנים מוצרים ומחירים
+const products=[
+{name:"פופ קטן",price:15,emoji:"🟣"},
+{name:"פופ גדול",price:25,emoji:"🌈"},
+{name:"סקושי קטן",price:15,emoji:"🧸"},
+{name:"סקושי גדול",price:30,emoji:"🍓"},
+{name:"פופ מיוחד",price:35,emoji:"⭐"},
+{name:"שקית הפתעה",price:20,emoji:"🎁"},
+];
+let cart=[];
+shop.innerHTML=products.map((p,i)=>`
+<div class="card"><div class="pic">${p.emoji}</div>
+<div class="info"><h3>${p.name}</h3><p>מוצר כיפי ואיכותי.</p>
+<span class="tag">זמין במלאי</span><br><br>
+<span class="price">₪ ${p.price}</span>
+<button class="add" onclick="add(${i})">הוספה להזמנה</button>
+</div></div>`).join('');
+
+function add(i){cart.push(products[i]);count.textContent=cart.length;alert('המוצר נוסף להזמנה ✅')}
+function openCart(){
+modal.style.display='block';
+items.innerHTML=cart.map(p=>`${p.name} - ₪${p.price}`).join('<br>')||'הסל ריק';
+total.textContent='סך הכול: ₪ '+cart.reduce((s,p)=>s+p.price,0);
+}
+function sendSMS(){
+let text=`היי ארי, אני ${name.value}%0Aטלפון: ${phone.value}%0Aהזמנה:%0A`+
+cart.map(p=>`${p.name} - ₪${p.price}`).join('%0A')+
+`%0Aסך הכול: ₪${cart.reduce((s,p)=>s+p.price,0)}%0A${msg.value}`;
+location.href=`sms:0559257761?&body=${text}`;
+}
+</script>
+</body>
+</html>
