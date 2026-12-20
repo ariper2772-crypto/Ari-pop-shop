@@ -82,7 +82,7 @@ items.innerHTML=cart.map(p=>`${p.name} - ₪${p.price}`).join('<br>')||'הסל �
 total.textContent='סך הכול: ₪ '+cart.reduce((s,p)=>s+p.price,0);
 }
 function sendSMS(){
-let text=`היי ארי, אני ${name.value}%0Aטלפון: ${phone.value}%0Aהזמנה:%0A`+
+let text=`היי ארי, אני ${document.getElementById('name').value}%0Aטלפון: ${phone.value}%0A%0Aהזמנה:%0A`+
 cart.map(p=>`${p.name} - ₪${p.price}`).join('%0A')+
 `%0Aסך הכול: ₪${cart.reduce((s,p)=>s+p.price,0)}%0A${msg.value}`;
 location.href=`sms:0559257761?&body=${text}`;
