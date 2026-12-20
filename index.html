@@ -60,13 +60,9 @@ input,textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccc;b
 <script>
 // כאן משנים מוצרים ומחירים
 const products=[
-{name:"פופ קטן",price:15,emoji:"🟣"},
-{name:"פופ גדול",price:25,emoji:"🌈"},
-{name:"סקושי קטן",price:15,emoji:"🧸"},
-{name:"סקושי גדול",price:30,emoji:"🍓"},
-{name:"פופ מיוחד",price:35,emoji:"⭐"},
-{name:"שקית הפתעה",price:20,emoji:"🎁"},
-];
+{name:"פופ רגיל",price:30,emoji:"<img src="pop1.jpg" style="width:100%;border-radius:15px;">"},
+{name:"סקושי גדול",price:10,emoji:"🍓"},
+{name:"שקית הפתעה",price:5,emoji:"🎁"},
 let cart=[];
 shop.innerHTML=products.map((p,i)=>`
 <div class="card"><div class="pic">${p.emoji}</div>
